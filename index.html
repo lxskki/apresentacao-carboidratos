@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carboidratos — O Combustível do Nosso Corpo</title>
+
+<style>
+/* --- Variáveis CSS --- */
+:root { /* ... variáveis do modo claro ... */ }
+body.dark-mode { /* ... variáveis do modo escuro ... */ }
+
+:root {
+--cor-fundo-pagina: #f4f4f4;
+--cor-fundo-principal: #ffffff;
+--cor-texto-principal: #333;
+--cor-titulos: #004071;
+--cor-header-fundo: #005a9c;
+--cor-header-texto: #ffffff;
+--cor-botao-fundo: #0073e6;
+--cor-botao-hover: #005a9c;
+--cor-sombra: rgba(0,0,0,0.1);
+--cor-borda-sutil: #eeeeee;
+--cor-campo-fundo: #f9f9f9;
+}
+body.dark-mode {
+--cor-fundo-pagina: #121212;
+--cor-fundo-principal: #1e1e1e;
+--cor-texto-principal: #e0e0e0;
+--cor-titulos: #66b3ff;
+--cor-header-fundo: #1a1a1a;
+--cor-header-texto: #e0e0e0;
+--cor-botao-fundo: #0073e6;
+--cor-botao-hover: #3391ff;
+--cor-sombra: rgba(255,255,255,0.1);
+--cor-borda-sutil: #333333;
+--cor-campo-fundo: #2c2c2c;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; margin: 0; padding: 0; background-color: var(--cor-fundo-pagina); color: var(--cor-texto-principal); transition: background-color 0.3s, color 0.3s; }
+main { max-width: 900px; margin: 20px auto; padding: 20px 40px; background-color: var(--cor-fundo-principal); box-shadow: 0 0 10px var(--cor-sombra); border-radius: 8px; transition: background-color 0.3s; }
+header { background-color: var(--cor-header-fundo); color: var(--cor-header-texto); padding: 15px 0; text-align: center; position: relative; transition: background-color 0.3s; }
+header h1 { margin: 0; font-size: 1.8em; }
+nav { margin-top: 10px; }
+nav ul { padding: 0; list-style: none; }
+nav li { display: inline-block; margin: 0 15px; }
+nav a { color: var(--cor-header-texto); text-decoration: none; font-weight: bold; }
+nav a:hover { text-decoration: underline; }
+section { padding: 20px 0; border-bottom: 1px solid var(--cor-borda-sutil); }
+section:last-of-type { border-bottom: none; }
+h1, h2, h3 { color: var(--cor-titulos); }
+img { max-width: 100%; height: auto; display: block; margin: 20px auto; border-radius: 8px; }
+.button { display: inline-block; background-color: var(--cor-botao-fundo); color: #ffffff; padding: 10px 20px; text-decoration: none; font-weight: bold; border-radius: 5px; margin-top: 10px; cursor: pointer; border: none; font-size: 1em; transition: background-color 0.3s; }
+.button:hover { background-color: var(--cor-botao-hover); }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--cor-borda-sutil); }
+thead { background-color: rgba(0,0,0,0.05); }
+body.dark-mode thead { background-color: rgba(255,255,255,0.05); }
+fieldset { border: 1px solid var(--cor-borda-sutil); border-radius: 5px; margin-bottom: 20px; }
+legend { font-weight: bold; color: var(--cor-titulos); padding: 0 10px; }
+.resposta-correta { color: #28a745; font-weight: bold; }
+.resposta-incorreta { color: #dc3545; text-decoration: line-through; }
+#resultadoQuiz { margin-top: 20px; padding: 15px; border-radius: 5px; font-size: 1.2em; font-weight: bold; text-align: center; }
+.resultado-bom { background-color: #e9f7ec; border: 1px solid #28a745; color: #155724; }
+.resultado-ruim { background-color: #f8d7da; border: 1px solid #dc3545; color: #721c24; }
+body.dark-mode .resultado-bom { background-color: #1c2b22; color: #a3d9b1; }
+body.dark-mode .resultado-ruim { background-color: #2c1a1d; color: #f5c6cb; }
+footer { text-align: center; padding: 20px; margin-top: 20px; font-size: 0.9em; color: #666; }
+body.dark-mode footer { color: #888; }
+footer a { color: #005a9c; }
+body.dark-mode footer a { color: #66b3ff; }
+.back-to-top-btn { position: fixed; bottom: 20px; right: 20px; background-color: var(--cor-header-fundo); color: var(--cor-header-texto); width: 50px; height: 50px; border-radius: 50%; text-align: center; line-height: 50px; font-size: 24px; text-decoration: none; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s, background-color 0.3s; z-index: 1000; }
+.back-to-top-btn.visible { opacity: 1; visibility: visible; }
+.back-to-top-btn:hover { background-color: var(--cor-botao-fundo); }
+#themeToggleBtn { position: absolute; top: 20px; right: 20px; background: none; border: 2px solid var(--cor-header-texto); color: var(--cor-header-texto); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 20px; transition: transform 0.3s, color 0.3s, border-color 0.3s; }
+#themeToggleBtn:hover { transform: scale(1.1); }
+
+/* --- NOVO: Estilos da Calculadora --- */
+.calculator-form {
+display: flex;
+flex-direction: column;
+gap: 15px;
+max-width: 400px;
+margin: 20px auto;
+}
+.calculator-form label {
+font-weight: bold;
+color: var(--cor-titulos);
+}
+.calculator-form input,
+.calculator-form select {
+width: 100%;
+padding: 10px;
+border-radius: 5px;
+border: 1px solid var(--cor-borda-sutil);
+background-color: var(--cor-campo-fundo);
+color: var(--cor-texto-principal);
+font-size: 1em;
+}
+#resultadoCalc {
+margin-top: 20px;
+padding: 15px;
+border-radius: 5px;
+text-align: center;
+font-size: 1.1em;
+font-weight: bold;
+background-color: var(--cor-fundo-pagina);
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Carboidratos — O Combustível do Nosso Corpo</h1>
+<nav>
+<ul>
+<li><a href="#inicio">Início</a></li>
+<li><a href="#o-que-sao">O que são</a></li>
+<li><a href="#classificacao">Classificação</a></li>
+<li><a href="#fontes">Fontes</a></li>
+<li><a href="#funcoes">Funções</a></li>
+<li><a href="#faq">FAQ</a></li>
+</ul>
+</nav>
+<button id="themeToggleBtn" title="Alternar tema">🌙</button>
+</header>
+
+<main id="inicio">
+<section><h2>Guia rápido, científico e acessível</h2><img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Prato de comida saudável com diversos carboidratos como grãos e legumes." width="600"><p>Entenda o que são carboidratos, quais são suas funções no corpo, as melhores fontes, recomendações e curiosidades essenciais para estudantes, atletas e qualquer pessoa que queira cuidar da saúde.</p><a href="#o-que-sao" class="button">Explorar</a></section>
+<section id="o-que-sao"><h2>O que são carboidratos?</h2><ul><li>⚛ São macronutrientes formados por carbono, hidrogênio e oxigênio.</li><li>⚡ Função: fornecer energia para o corpo — especialmente o cérebro e o sistema nervoso.</li><li>ℹ️ Também chamados de açúcares ou glicídios.</li></ul><p>Os carboidratos são a principal fonte de energia para muitas funções corporais e desempenham papel central no desempenho cognitivo e muscular.</p></section>
+<section id="classificacao"><h2>Classificação dos carboidratos</h2><h3>Monossacarídeos</h3><p>Açúcares simples; unidades básicas dos carboidratos.</p><ul><li>Glicose</li><li>Frutose</li><li>Galactose</li></ul><h3>Dissacarídeos</h3><p>Formados pela união de dois monossacarídeos.</p><ul><li>Sacorose (açúcar comum)</li><li>Lactose</li><li>Maltose</li></ul><h3>Polissacarídeos</h3><p>Cadeias longas de monossacarídeos unidos.</p><ul><li>Amido</li><li>Glicogênio</li><li>Celulose</li></ul></section>
+<section id="fontes"><h2>Fontes alimentares</h2><h3>Carboidratos simples</h3><img src="https://images.pexels.com/photos/2280927/pexels-photo-2280927.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Frutas variadas como morangos, uvas e laranjas, que são fontes de carboidratos simples." width="300"><ul><li>Açúcar refinado e mascavo</li><li>Mel e xaropes</li><li>Refrigerantes e sucos industrializados</li><li>Frutas (frutose natural)</li></ul><h3>Carboidratos complexos</h3><img src="https://images.pexels.com/photos/10790638/pexels-photo-10790638.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Pães integrais e grãos, fontes de carboidratos complexos." width="300"><ul><li>Pães integrais e cereais</li><li>Arroz, aveia e quinoa</li><li>Batata, mandioca e legumes</li><li>Feijões e outras leguminosas</li></ul><table border="1"><thead><tr><th>Tipo</th><th>Exemplos</th><th>Velocidade de absorção</th></tr></thead><tbody><tr><td>Simples</td><td>Açúcar, mel, sucos</td><td>Rápida</td></tr><tr><td>Complexos</td><td>Pães integrais, arroz, feijão</td><td>Lenta (mais fibras)</td></tr></tbody></table></section>
+<section id="funcoes"><h2>Funções dos carboidratos no corpo</h2><p>🧠 <strong>Energia para o cérebro:</strong> O cérebro usa carboidratos como fonte primária de energia, consumindo cerca de 20% da energia total do corpo.</p><p>💪 <strong>Energia para músculos:</strong> Combustível essencial para atividades musculares, especialmente durante exercícios físicos.</p><p>📦 <strong>Armazenamento:</strong> Armazenados como glicogênio no fígado e músculos para uso posterior.</p></section>
+<section id="faq"><h2>Perguntas frequentes (FAQ)</h2><h3>Qual a diferença entre carboidrato simples e complexo?</h3><p>Simples são absorvidos mais rapidamente (ex.: açúcar), complexos têm cadeias maiores e costumam vir com fibras (ex.: grãos integrais).</p><h3>O que é índice glicêmico?</h3><p>Medida da velocidade com que um alimento eleva a glicose sanguínea após o consumo. Valores e contexto importam.</p></section>
+
+<section id="calculadora">
+<h2>Calculadora de Carboidratos</h2>
+<p>Estime sua necessidade diária de carboidratos com base no seu gasto calórico total e seus objetivos. (Valores apenas para fins educativos).</p>
+<form class="calculator-form">
+<div>
+<label for="calorias">Seu gasto calórico diário (kcal):</label>
+<input type="number" id="calorias" placeholder="Ex: 2000">
+</div>
+<div>
+<label for="objetivo">Qual seu principal objetivo?</label>
+<select id="objetivo">
+<option value="manutencao">Manutenção de Peso (45-55%)</option>
+<option value="performance">Performance Atlética (55-65%)</option>
+<option value="lowcarb">Dieta Low-Carb (20-30%)</option>
+</select>
+</div>
+<button type="button" class="button" id="calcularBtn">Calcular</button>
+</form>
+<div id="resultadoCalc"></div>
+</section>
+
+<section id="quiz">
+<h2>Mini-quiz — teste rápido</h2>
+<form id="quizForm">
+<fieldset><legend>1. Qual dos seguintes é um monossacarídeo?</legend><input type="radio" name="q1" value="sacarose" id="q1a1"><label for="q1a1">Sacarose</label><br><input type="radio" name="q1" value="glicose" id="q1a2"><label for="q1a2">Glicose</label><br><input type="radio" name="q1" value="amido" id="q1a3"><label for="q1a3">Amido</label><br></fieldset><fieldset><legend>2. Onde o glicogênio é armazenado principalmente?</legend><input type="radio" name="q2" value="figado" id="q2a1"><label for="q2a1">Fígado e músculos</label><br><input type="radio" name="q2" value="pancreas" id="q2a2"><label for="q2a2">Pâncreas</label><br><input type="radio" name="q2" value="cerebro" id="q2a3"><label for="q2a3">Cérebro</label><br></fieldset><fieldset><legend>3. Qual é a faixa sugerida genérica de calorias vindas de carboidratos?</legend><input type="radio" name="q3" value="10-25" id="q3a1"><label for="q3a1">10%–25%</label><br><input type="radio" name="q3" value="45-65" id="q3a2"><label for="q3a2">45%–65%</label><br><input type="radio" name="q3" value="80-95" id="q3a3"><label for="q3a3">80%–95%</label><br></fieldset>
+<button type="button" class="button" id="verResultadoBtn">Ver resultado</button>
+<div id="resultadoQuiz"></div>
+</form>
+</section>
+</main>
+
+<footer>
+<p><a href="#inicio">⬆ Voltar ao topo</a></p>
+<p>Conteúdo educativo — não substitui orientação profissional. Consulte um nutricionista ou médico para recomendações personalizadas.</p>
+<p>Créditos: Conteúdo criado com base em noções gerais sobre carboidratos. Template gerado automaticamente.</p>
+</footer>
+
+<a href="#inicio" id="backToTopBtn" class="back-to-top-btn" title="Voltar ao topo">⬆</a>
+
+<script>
+// Lógica do Quiz
+document.getElementById('verResultadoBtn').addEventListener('click', function() { /* ... código do quiz ... */ const respostasCorretas = { q1: 'glicose', q2: 'figado', q3: '45-65' }; let pontuacao = 0; const form = document.getElementById('quizForm'); const totalPerguntas = Object.keys(respostasCorretas).length; const todosLabels = form.querySelectorAll('label'); todosLabels.forEach(label => { label.classList.remove('resposta-correta', 'resposta-incorreta'); }); for (const pergunta in respostasCorretas) { const respostaUsuario = form.querySelector(`input[name="${pergunta}"]:checked`); if (respostaUsuario) { const labelUsuario = form.querySelector(`label[for="${respostaUsuario.id}"]`); if (respostaUsuario.value === respostasCorretas[pergunta]) { pontuacao++; labelUsuario.classList.add('resposta-correta'); } else { labelUsuario.classList.add('resposta-incorreta'); const idCorreto = form.querySelector(`input[value="${respostasCorretas[pergunta]}"]`).id; form.querySelector(`label[for="${idCorreto}"]`).classList.add('resposta-correta'); } } } const elementoResultado = document.getElementById('resultadoQuiz'); elementoResultado.textContent = `Você acertou ${pontuacao} de ${totalPerguntas} perguntas!`; if (pontuacao > 1) { elementoResultado.className = 'resultado-bom'; } else { elementoResultado.className = 'resultado-ruim'; } });
+
+// Lógica do Botão "Voltar ao Topo"
+const backToTopBtn = document.getElementById('backToTopBtn');
+window.addEventListener('scroll', function() { if (window.scrollY > 300) { backToTopBtn.classList.add('visible'); } else { backToTopBtn.classList.remove('visible'); } });
+
+// Lógica do Modo Escuro
+const themeToggleBtn = document.getElementById('themeToggleBtn');
+const currentTheme = localStorage.getItem('theme');
+if (currentTheme) { document.body.classList.add(currentTheme); if (currentTheme === 'dark-mode') { themeToggleBtn.textContent = '☀️'; } }
+themeToggleBtn.addEventListener('click', function() { document.body.classList.toggle('dark-mode'); let theme = 'light-mode'; if (document.body.classList.contains('dark-mode')) { theme = 'dark-mode'; themeToggleBtn.textContent = '☀️'; } else { themeToggleBtn.textContent = '🌙'; } localStorage.setItem('theme', theme); });
+
+// --- NOVO: Lógica da Calculadora ---
+const calcularBtn = document.getElementById('calcularBtn');
+calcularBtn.addEventListener('click', function() {
+const caloriasInput = document.getElementById('calorias');
+const objetivo = document.getElementById('objetivo').value;
+const resultadoDiv = document.getElementById('resultadoCalc');
+
+const calorias = parseInt(caloriasInput.value);
+
+// Validação
+if (isNaN(calorias) || calorias <= 0) {
+resultadoDiv.textContent = 'Por favor, insira um valor de calorias válido.';
+return;
+}
+
+let minPercent, maxPercent;
+
+switch (objetivo) {
+case 'performance':
+minPercent = 0.55;
+maxPercent = 0.65;
+break;
+case 'lowcarb':
+minPercent = 0.20;
+maxPercent = 0.30;
+break;
+case 'manutencao':
+default:
+minPercent = 0.45;
+maxPercent = 0.55;
+break;
+}
+
+// 1g de carboidrato = 4 calorias
+const minGrams = Math.round((calorias * minPercent) / 4);
+const maxGrams = Math.round((calorias * maxPercent) / 4);
+
+resultadoDiv.innerHTML = `Sua meta diária de carboidratos é entre <strong>${minGrams}g</strong> e <strong>${maxGrams}g</strong>.`;
+});
+</script>
+</body>
+</html>
